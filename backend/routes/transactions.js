@@ -6,7 +6,7 @@ import Transaction from '../models/Transaction.js';
 
 router.get('/', async (req, res) => {
   try {
-    const transactions = await Transaction.find()
+    const transactions = await Transaction.find().sort({ date: 1, createdAt: 1 }).lean();
     res.json(transactions);
   } catch (error) {
     console.error('Error fetching transactions:', error);
